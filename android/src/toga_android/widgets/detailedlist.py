@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from android import R
 from android.content import DialogInterface
 from android.graphics import Color, Rect
+from android.text import TextUtils
 from android.view import Gravity, View
 from android.widget import ImageView, LinearLayout, RelativeLayout, ScrollView, TextView
 from java import dynamic_proxy
@@ -185,10 +186,14 @@ class DetailedList(Widget):
         top_text = TextView(self._native_activity)
         top_text.setText(get_string(title))
         top_text.setTextSize(20.0)
+        top_text.setMaxLines(1)
+        top_text.setEllipsize(TextUtils.TruncateAt.END)
         top_text.setTextColor(self.get_theme_color(R.attr.textColorPrimary))
         bottom_text = TextView(self._native_activity)
         bottom_text.setText(get_string(subtitle))
         bottom_text.setTextSize(16.0)
+        bottom_text.setMaxLines(1)
+        bottom_text.setEllipsize(TextUtils.TruncateAt.END)
         bottom_text.setTextColor(self.get_theme_color(R.attr.textColorSecondary))
         top_text_params = LinearLayout.LayoutParams(
             RelativeLayout.LayoutParams.WRAP_CONTENT,
