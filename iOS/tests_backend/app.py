@@ -116,7 +116,10 @@ class AppProbe(BaseProbe, DialogsMixin):
     async def assert_event_loop(self):
         pytest.skip("Test not implemented for this platform")
 
-    def setup_calendar_event_result(self, monkeypatch, saved):
+    def setup_calendar_event_result(self, monkeypatch, action):
+        if action == "no app":
+            pytest.skip("The calendar event editor is part of iOS")
+
         # The real editor runs in another process, which can take more than a second
         # to start, and it can't be closed until it has appeared. Show a plain view
         # controller in its place.
@@ -150,7 +153,7 @@ class AppProbe(BaseProbe, DialogsMixin):
                     editor,
                     didCompleteWithAction=(
                         EKEventEditViewAction.Saved
-                        if saved
+                        if action == "save"
                         else EKEventEditViewAction.Canceled
                     ),
                 )

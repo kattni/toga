@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from android import R
 from android.app import Activity
-from android.content import Intent
+from android.content import ActivityNotFoundException, Intent
 from org.beeware.android import MainActivity
 
 from toga import Group
@@ -159,15 +159,17 @@ class AppProbe(BaseProbe, DialogsMixin):
     async def assert_event_loop(self):
         pytest.skip("Test not implemented for this platform")
 
-    def setup_calendar_event_result(self, monkeypatch, saved):
+    def setup_calendar_event_result(self, monkeypatch, action):
         # Don't start a calendar app: the emulator might not have one, and the test
         # can't operate it. Check the request, then report the result the calendar
-        # app would have.
+        # app would have, or fail as Android does when there's no calendar app.
         def start_activity(intent, code, *options):
             assert intent.getAction() == Intent.ACTION_INSERT
+            if action == "no app":
+                raise ActivityNotFoundException()
             self.app._impl._listener.onActivityResult(
                 code,
-                Activity.RESULT_OK if saved else Activity.RESULT_CANCELED,
+                Activity.RESULT_OK if action == "save" else Activity.RESULT_CANCELED,
                 None,
             )
 
