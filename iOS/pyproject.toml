@@ -59,6 +59,7 @@ iOS = "toga_iOS"
 
 [project.entry-points."toga_core.backend.toga_iOS"]
 App = "toga_iOS.app:App"
+Calendar = "toga_iOS.calendar:Calendar"
 Command = "toga_iOS.command:Command"
 Font = "toga_iOS.fonts:Font"
 Icon = "toga_iOS.icons:Icon"

@@ -58,6 +58,7 @@ dummy = "toga_dummy"
 
 [project.entry-points."toga_core.backend.toga_dummy"]
 App = "toga_dummy.app:App"
+Calendar = "toga_dummy.calendar:Calendar"
 Command = "toga_dummy.command:Command"
 Font = "toga_dummy.fonts:Font"
 Icon = "toga_dummy.icons:Icon"

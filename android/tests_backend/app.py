@@ -2,6 +2,8 @@ from pathlib import Path
 
 import pytest
 from android import R
+from android.app import Activity
+from android.content import Intent
 from org.beeware.android import MainActivity
 
 from toga import Group
@@ -17,6 +19,8 @@ class AppProbe(BaseProbe, DialogsMixin):
     edit_menu_noop_enabled = False
     supports_psutil = False
     beep_delay = 0.1
+    # Android can't tell a canceled calendar event from a saved one.
+    calendar_event_canceled_result = None
 
     # Android doesn't have user-space folders.
     desktop_path = None
@@ -154,3 +158,19 @@ class AppProbe(BaseProbe, DialogsMixin):
 
     async def assert_event_loop(self):
         pytest.skip("Test not implemented for this platform")
+
+    def setup_calendar_event_result(self, monkeypatch, saved):
+        # Don't start a calendar app: the emulator might not have one, and the test
+        # can't operate it. Check the request, then report the result the calendar
+        # app would have.
+        def start_activity(intent, code, *options):
+            assert intent.getAction() == Intent.ACTION_INSERT
+            self.app._impl._listener.onActivityResult(
+                code,
+                Activity.RESULT_OK if saved else Activity.RESULT_CANCELED,
+                None,
+            )
+
+        monkeypatch.setattr(
+            self.app._impl, "_native_startActivityForResult", start_activity
+        )

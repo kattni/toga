@@ -22,6 +22,7 @@ from toga.statusicons import StatusIconSet
 from toga.window import MainWindow, Window, WindowSet
 
 if TYPE_CHECKING:
+    from toga.calendar import Calendar
     from toga.dialogs import Dialog
     from toga.hardware.camera import Camera
     from toga.hardware.location import Location
@@ -128,6 +129,7 @@ class App:
     `toga.App.app`. If no app has been created yet, this is set to `None`.
     """
     _impl: Any
+    _calendar: Calendar
     _camera: Camera
     _location: Location
     _main_window: Window | str | None
@@ -717,6 +719,20 @@ class App:
     ######################################################################
     # App resources
     ######################################################################
+
+    @property
+    def calendar(self) -> Calendar:
+        """A service for adding events to the user's calendar."""
+        try:
+            return self._calendar
+        except AttributeError:
+            # Instantiate the calendar service for this app on first access
+            # This will raise an exception if the platform doesn't implement
+            # the Calendar API.
+            from .calendar import Calendar
+
+            self._calendar = Calendar(self)
+            return self._calendar
 
     @property
     def camera(self) -> Camera:
