@@ -91,6 +91,7 @@ HSLA
 HTTPS
 ICNS
 ICO
+iCloud
 IDEs
 ImageT
 ImageView
@@ -101,6 +102,9 @@ iOS
 iPadOS
 iterable
 KDE
+keychain
+keyring
+Keystore
 KWin
 libadwaita
 libhelium
@@ -234,6 +238,7 @@ UIKit
 UnknownFontError
 unminimized
 unselectable
+UTF
 validator
 validators
 value's

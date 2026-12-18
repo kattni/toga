@@ -72,6 +72,9 @@ resources = "toga_cocoa.resources"
 Camera = "toga_cocoa.hardware.camera:Camera"
 Location = "toga_cocoa.hardware.location:Location"
 
+# Services
+Secrets = "toga_cocoa.services.secrets:Secrets"
+
 # Status Icons
 MenuStatusIcon = "toga_cocoa.statusicons:MenuStatusIcon"
 SimpleStatusIcon = "toga_cocoa.statusicons:SimpleStatusIcon"
@@ -114,6 +117,7 @@ root = ".."
 [tool.setuptools_dynamic_dependencies]
 dependencies = [
     "fonttools >= 4.42.1, < 5.0.0",
+    "keyring >= 25.0",
     "platformdirs >= 4.1",
     "rubicon-objc >= 0.6.0, < 0.7.0",
     "toga-core == {version}",

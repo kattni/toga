@@ -73,6 +73,9 @@ resources = "toga_gtk.resources"
 # Camera = "toga_dummy.hardware.camera:Camera"
 Location = "toga_gtk.hardware.location:Location"
 
+# Services
+Secrets = "toga_gtk.services.secrets:Secrets"
+
 # Status Icons
 MenuStatusIcon = "toga_gtk.statusicons:MenuStatusIcon"
 SimpleStatusIcon = "toga_gtk.statusicons:SimpleStatusIcon"
@@ -114,6 +117,7 @@ root = ".."
 
 [tool.setuptools_dynamic_dependencies]
 dependencies = [
+    "keyring >= 25.0",
     # Packaging is part of core Python infrastructure, so no version pin is needed.
     # It is needed to moderate PyGObject version requirements.
     "packaging",
