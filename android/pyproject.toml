@@ -59,7 +59,6 @@ android = "toga_android"
 
 [project.entry-points."toga_core.backend.toga_android"]
 App = "toga_android.app:App"
-Calendar = "toga_android.calendar:Calendar"
 Command = "toga_android.command:Command"
 Font = "toga_android.fonts:Font"
 Icon = "toga_android.icons:Icon"
@@ -71,6 +70,9 @@ resources = "toga_android.resources"
 # Hardware
 Camera = "toga_android.hardware.camera:Camera"
 Location = "toga_android.hardware.location:Location"
+
+# Services
+Calendar = "toga_android.services.calendar:Calendar"
 
 # Status Icons
 MenuStatusIcon = "toga_android.statusicons:MenuStatusIcon"

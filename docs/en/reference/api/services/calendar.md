@@ -30,9 +30,9 @@ The app doesn't need permission to use the user's calendar, and it can't read th
 
 ## Notes { #calendar-notes }
 
-- On iOS, no calendar permission is needed on iOS 17 or later. Earlier versions of iOS ask the user for access to their calendars, and the app must provide an `NSCalendarsUsageDescription`.
+- On iOS 17 or later, `add_event()` doesn't need any permission. If the app also supports iOS 16 or earlier, `NSCalendarsUsageDescription`, `NSRemindersUsageDescription` and `NSContactsUsageDescription` must be defined in the app's `Info.plist` file.
 - On Android, the event is added by the user's calendar app. Calendar apps don't usually report whether the event was saved, so `add_event()` returns `None` unless the calendar app reports a save. It also returns `None` if no calendar app is installed.
 
 ## Reference
 
-::: toga.calendar.Calendar
+::: toga.services.calendar.Calendar

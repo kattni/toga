@@ -58,7 +58,6 @@ dummy = "toga_dummy"
 
 [project.entry-points."toga_core.backend.toga_dummy"]
 App = "toga_dummy.app:App"
-Calendar = "toga_dummy.calendar:Calendar"
 Command = "toga_dummy.command:Command"
 Font = "toga_dummy.fonts:Font"
 Icon = "toga_dummy.icons:Icon"
@@ -70,6 +69,9 @@ resources = "toga_dummy.resources"
 # Hardware
 Camera = "toga_dummy.hardware.camera:Camera"
 Location = "toga_dummy.hardware.location:Location"
+
+# Services
+Calendar = "toga_dummy.services.calendar:Calendar"
 
 # Status Icons
 MenuStatusIcon = "toga_dummy.statusicons:MenuStatusIcon"

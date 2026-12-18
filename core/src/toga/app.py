@@ -22,12 +22,12 @@ from toga.statusicons import StatusIconSet
 from toga.window import MainWindow, Window, WindowSet
 
 if TYPE_CHECKING:
-    from toga.calendar import Calendar
     from toga.dialogs import Dialog
     from toga.hardware.camera import Camera
     from toga.hardware.location import Location
     from toga.icons import IconContentT
     from toga.screens import Screen
+    from toga.services.calendar import Calendar
     from toga.widgets.base import Widget
 
 
@@ -729,7 +729,7 @@ class App:
             # Instantiate the calendar service for this app on first access
             # This will raise an exception if the platform doesn't implement
             # the Calendar API.
-            from .calendar import Calendar
+            from .services.calendar import Calendar
 
             self._calendar = Calendar(self)
             return self._calendar

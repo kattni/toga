@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from .conftest import skip_on_platforms
+from ..conftest import skip_on_platforms
 
 skip_on_platforms(
     "macOS",

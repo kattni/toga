@@ -59,7 +59,6 @@ iOS = "toga_iOS"
 
 [project.entry-points."toga_core.backend.toga_iOS"]
 App = "toga_iOS.app:App"
-Calendar = "toga_iOS.calendar:Calendar"
 Command = "toga_iOS.command:Command"
 Font = "toga_iOS.fonts:Font"
 Icon = "toga_iOS.icons:Icon"
@@ -72,6 +71,9 @@ resources = "toga_iOS.resources"
 # Hardware
 Camera = "toga_iOS.hardware.camera:Camera"
 Location = "toga_iOS.hardware.location:Location"
+
+# Services
+Calendar = "toga_iOS.services.calendar:Calendar"
 
 # Status Icons
 MenuStatusIcon = "toga_iOS.statusicons:MenuStatusIcon"
