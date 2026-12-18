@@ -4,7 +4,7 @@
 from ctypes import c_bool, cdll, util
 from enum import Enum, IntFlag
 
-from rubicon.objc import NSPoint, NSRect, ObjCClass
+from rubicon.objc import NSPoint, NSRect, ObjCClass, objc_const
 
 ######################################################################
 foundation = cdll.LoadLibrary(util.find_library("Foundation"))
@@ -81,6 +81,11 @@ NSRunLoop.declare_class_property("currentRunLoop")
 ######################################################################
 # NSURL.h
 NSURL = ObjCClass("NSURL")
+
+
+######################################################################
+# NSUserActivity.h
+NSUserActivityTypeBrowsingWeb = objc_const(foundation, "NSUserActivityTypeBrowsingWeb")
 
 
 ######################################################################

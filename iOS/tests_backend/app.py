@@ -1,16 +1,27 @@
 from pathlib import Path
 
 import pytest
+from rubicon.objc import NSObject, ObjCClass, objc_property
 
 from toga_iOS.libs import (
+    NSURL,
     NSFileManager,
     NSSearchPathDirectory,
     NSSearchPathDomainMask,
+    NSUserActivityTypeBrowsingWeb,
     UIApplication,
 )
 
 from .dialogs import DialogsMixin
 from .probe import BaseProbe
+
+NSSet = ObjCClass("NSSet")
+NSUserActivity = ObjCClass("NSUserActivity")
+
+
+class TogaTestURLContext(NSObject):
+    # Only iOS can create a UIOpenURLContext; the app only reads its URL.
+    URL = objc_property()
 
 
 class AppProbe(BaseProbe, DialogsMixin):
@@ -90,6 +101,25 @@ class AppProbe(BaseProbe, DialogsMixin):
 
     def terminate(self):
         self.native.delegate.applicationWillTerminate(self.native)
+
+    def open_url(self, url):
+        """Open a link to the running app, as iOS does for a universal link, or a link
+        with the app's own URL scheme."""
+        scene = self.app.current_window._impl.native.windowScene
+        if url.startswith("https:"):
+            # Handoff also continues activities, but they aren't links.
+            handoff = NSUserActivity.alloc().initWithActivityType("org.beeware.handoff")
+            scene.delegate.scene(scene, continueUserActivity=handoff)
+
+            activity = NSUserActivity.alloc().initWithActivityType(
+                NSUserActivityTypeBrowsingWeb
+            )
+            activity.webpageURL = NSURL.URLWithString(url)
+            scene.delegate.scene(scene, continueUserActivity=activity)
+        else:
+            context = TogaTestURLContext.alloc().init()
+            context.URL = NSURL.URLWithString(url)
+            scene.delegate.scene(scene, openURLContexts=NSSet.setWithObject(context))
 
     def rotate(self):
         raise pytest.xfail("Impossible to simulate device rotation on iOS")

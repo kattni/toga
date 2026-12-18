@@ -71,6 +71,15 @@ class OnExitHandler(Protocol):
         """
 
 
+class OnOpenURLHandler(Protocol):
+    def __call__(self, url: str, **kwargs: Any) -> object:
+        """A handler to invoke when the app is asked to open a URL.
+
+        :param url: The URL to open.
+        :param kwargs: Ensures compatibility with arguments added in future versions.
+        """
+
+
 class WidgetRegistry:
     # WidgetRegistry is implemented as a wrapper around a dict.
     # The lookup methods (__getitem__(), __iter__(), __len()__, keys(), items(), and
@@ -161,6 +170,7 @@ class App:
         on_exit: OnExitHandler | None = None,
         on_alarm: OnAlarmHandler | None = None,
         on_push: OnPushHandler | None = None,
+        on_open_url: OnOpenURLHandler | None = None,
     ):
         """Create a new App instance.
 
@@ -194,6 +204,7 @@ class App:
         :param on_exit: The initial [`on_exit`][toga.App.on_exit] handler.
         :param on_alarm: The initial [`on_alarm`][toga.App.on_alarm] handler.
         :param on_push: The initial [`on_push`][toga.App.on_push] handler.
+        :param on_open_url: The initial [`on_open_url`][toga.App.on_open_url] handler.
         :param document_types: A list of [`Document`][toga.Document] classes that this
             app can manage.
         """
@@ -332,12 +343,14 @@ class App:
         else:
             self.on_exit = simple_handler(self.on_exit)
 
-        # Alarm and push handlers take the alarm or message as their first argument,
-        # so they don't need wrapping.
+        # Alarm, push and URL handlers take the alarm, message or URL as their first
+        # argument, so they don't need wrapping.
         if on_alarm:
             self.on_alarm = on_alarm
         if on_push:
             self.on_push = on_push
+        if on_open_url:
+            self.on_open_url = on_open_url
 
         # We need the command set to exist so that startup et al. can add commands;
         # but we don't have an impl yet, so we can't set the on_change handler
@@ -584,6 +597,14 @@ class App:
         except Exception as e:
             print(f"{filename}: {e}")
             return False
+
+    def _open_url(self, url: str) -> None:
+        """Internal utility method for passing a URL that the platform has asked the
+        app to open to the app's handler.
+
+        :param url: The URL, as a string.
+        """
+        wrapped_handler(url, self.on_open_url)()
 
     def _create_standard_commands(self):
         """Internal utility method to create the standard commands for the app."""
@@ -1025,3 +1046,16 @@ class App:
         :param kwargs: Ensures compatibility with arguments added in future versions.
         """
         print(f"Push message received ({delivery.name})")
+
+    def on_open_url(self, url: str, **kwargs: Any) -> object:
+        """The event handler that will be invoked when the app is asked to open a URL,
+        such as a link to the app that the user tapped.
+
+        If the URL started the app, the handler is invoked once the app has started. The
+        default implementation does nothing.
+
+        If necessary, the overridden method can be defined as an `async` coroutine.
+
+        :param url: The URL, as a string.
+        :param kwargs: Ensures compatibility with arguments added in future versions.
+        """

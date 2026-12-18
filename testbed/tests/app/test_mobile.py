@@ -30,6 +30,25 @@ async def test_content_size(app, main_window, main_window_probe):
     assert main_window.screen.size.width == box.layout.content_width
 
 
+@pytest.mark.parametrize(
+    "url",
+    [
+        # A universal link on iOS, or an App Link on Android.
+        "https://example.com/path?query=1",
+        # A link with the app's own URL scheme.
+        "toga-testbed://open?id=42",
+    ],
+)
+async def test_open_url(monkeypatch, app, app_probe, url):
+    """A link to the app reaches App.on_open_url."""
+    on_open_url = Mock()
+    monkeypatch.setattr(app, "on_open_url", on_open_url)
+
+    app_probe.open_url(url)
+
+    on_open_url.assert_called_once_with(url)
+
+
 async def test_show_hide_cursor(app):
     """The app cursor methods can be invoked"""
     # Invoke the methods to verify the endpoints exist. However, they're no-ops,

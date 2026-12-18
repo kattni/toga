@@ -94,6 +94,15 @@ When you create an App instance, you can declare the type of documents that your
 
 For details on how to define and register document types, refer to [the documentation on document handling](../data-representation/document.md).
 
+## Opening links
+
+On iOS and Android, a link can open the app: a link with the app's own URL scheme, or an `https` link to a website that is associated with the app. The link's URL is passed to [`on_open_url()`][toga.App.on_open_url], whether the link started the app or the app was already running.
+
+The links that open an app are declared in its Briefcase configuration:
+
+- On iOS, a URL scheme is declared with `info."CFBundleURLTypes"`. An `https` link needs the website's domain in the `com.apple.developer.associated-domains` entitlement, and an `apple-app-site-association` file on the website that lists the app.
+- On Android, each kind of link needs an intent filter, added with `android_manifest_activity_extra_content`. An `https` link opens the app without asking only if the website has an `assetlinks.json` file that lists the app. The app's activity also needs `android:launchMode="singleTask"`, added with `android_manifest_activity_attrs_extra_content`; without it, a link can open a second copy of the app. With `singleTask`, returning to the app from its launcher icon closes anything the app opened on top of itself, such as a file picker.
+
 ## Notes
 
 - On macOS, menus are tied to the app, not the window; and a menu is mandatory. Therefore, a macOS app will *always* have a menu with the default menu items, regardless of the window being used as the main window.
@@ -108,3 +117,5 @@ For details on how to define and register document types, refer to [the document
 ::: toga.app.OnRunningHandler
 
 ::: toga.app.OnExitHandler
+
+::: toga.app.OnOpenURLHandler

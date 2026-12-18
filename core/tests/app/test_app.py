@@ -1045,3 +1045,20 @@ def test_high_contrast_state(app):
     """High contrast settings can be read through the high_contrast property."""
     # The dummy backend is currently set to always be True
     assert app.high_contrast
+
+
+async def test_open_url(monkeypatch, tmp_path):
+    """A URL that the platform asks the app to open is passed to App.on_open_url, which
+    can be set in the constructor."""
+    monkeypatch.setenv("TOGA_DUMMY_HOME", str(tmp_path))
+    on_open_url = Mock()
+    app = toga.App(
+        "Test App",
+        "org.beeware.toga.test-app",
+        startup=lambda app: toga.Box(),
+        on_open_url=on_open_url,
+    )
+
+    app._open_url("https://example.com/path?query=1")
+
+    on_open_url.assert_called_once_with("https://example.com/path?query=1")
