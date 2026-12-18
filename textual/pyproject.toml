@@ -68,13 +68,15 @@ Font = "toga_textual.fonts:Font"
 Icon = "toga_textual.icons:Icon"
 # Image = "toga_textual.images:Image"
 Paths = "toga_textual.paths:Paths"
-Secrets = "toga_textual.secrets:Secrets"
 dialogs = "toga_textual.dialogs"
 resources = "toga_textual.resources"
 
 # Hardware
 # Camera = "toga_textual.hardware.camera:Camera"
 #Location = "toga_textual.hardware.location:Location"
+
+# Services
+Secrets = "toga_textual.services.secrets:Secrets"
 
 # Status Icons
 MenuStatusIcon = "toga_textual.statusicons:MenuStatusIcon"

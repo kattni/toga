@@ -66,13 +66,15 @@ Command = "toga_gtk.command:Command"
 Font = "toga_gtk.fonts:Font"
 Icon = "toga_gtk.icons:Icon"
 Image = "toga_gtk.images:Image"
-Secrets = "toga_gtk.secrets:Secrets"
 dialogs = "toga_gtk.dialogs"
 resources = "toga_gtk.resources"
 
 # Hardware
 # Camera = "toga_dummy.hardware.camera:Camera"
 Location = "toga_gtk.hardware.location:Location"
+
+# Services
+Secrets = "toga_gtk.services.secrets:Secrets"
 
 # Status Icons
 MenuStatusIcon = "toga_gtk.statusicons:MenuStatusIcon"

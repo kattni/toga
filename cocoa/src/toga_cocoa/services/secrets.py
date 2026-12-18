@@ -1,6 +1,6 @@
 from keyring.backends.macOS import Keyring
 
-from toga.secrets import KeyringSecrets
+from toga.services.secrets import KeyringSecrets
 
 
 class Secrets(KeyringSecrets):

@@ -65,13 +65,15 @@ Font = "toga_cocoa.fonts:Font"
 Icon = "toga_cocoa.icons:Icon"
 Image = "toga_cocoa.images:Image"
 Paths = "toga_cocoa.paths:Paths"
-Secrets = "toga_cocoa.secrets:Secrets"
 dialogs = "toga_cocoa.dialogs"
 resources = "toga_cocoa.resources"
 
 # Hardware
 Camera = "toga_cocoa.hardware.camera:Camera"
 Location = "toga_cocoa.hardware.location:Location"
+
+# Services
+Secrets = "toga_cocoa.services.secrets:Secrets"
 
 # Status Icons
 MenuStatusIcon = "toga_cocoa.statusicons:MenuStatusIcon"

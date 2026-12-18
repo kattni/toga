@@ -4,7 +4,7 @@ from keyring.backend import KeyringBackend
 from keyring.compat import properties
 from keyring.errors import KeyringError, PasswordDeleteError
 
-from toga.secrets import KeyringSecrets
+from toga.services.secrets import KeyringSecrets
 
 
 class DummyUnreadableError(KeyringError):

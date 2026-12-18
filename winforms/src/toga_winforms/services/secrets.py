@@ -1,7 +1,7 @@
 from keyring.backends.Windows import WinVaultKeyring
 from win32ctypes.pywin32 import pywintypes
 
-from toga.secrets import KeyringSecrets
+from toga.services.secrets import KeyringSecrets
 
 
 class Secrets(KeyringSecrets):

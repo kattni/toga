@@ -23,27 +23,27 @@ Secrets are stored under the app's [`app_id`][toga.App.app_id], so two apps can 
 
 ### Errors
 
-If the platform's secure storage reports a failure, the call raises a [`SecretsError`][toga.secrets.SecretsError], or one of these subclasses:
+If the platform's secure storage reports a failure, the call raises a [`SecretsError`][toga.services.secrets.SecretsError], or one of these subclasses:
 
-- [`SecretsLockedError`][toga.secrets.SecretsLockedError]: the secure storage is locked. For example, a user may decline to unlock their keychain.
-- [`UnreadableSecretError`][toga.secrets.UnreadableSecretError]: a secret is stored, but can't be read. Deleting or replacing the secret clears the error.
-- [`SecretsUnavailableError`][toga.secrets.SecretsUnavailableError]: there's no secure storage on this system.
+- [`SecretsLockedError`][toga.services.secrets.SecretsLockedError]: the secure storage is locked. For example, a user may decline to unlock their keychain.
+- [`UnreadableSecretError`][toga.services.secrets.UnreadableSecretError]: a secret is stored, but can't be read. Deleting or replacing the secret clears the error.
+- [`SecretsUnavailableError`][toga.services.secrets.SecretsUnavailableError]: there's no secure storage on this system.
 
 ## Notes
 
 - On macOS, secrets are stored as password items in the user's login keychain. If the keychain is locked, macOS asks the user to unlock it.
 - On Windows, secrets are stored in the Credential Manager.
-- On Linux, secrets are stored using the Secret Service, which desktops such as GNOME and KDE provide. If the user's keyring is locked, they're asked to unlock it. If no Secret Service is running, such as in a session over SSH, calls raise [`SecretsUnavailableError`][toga.secrets.SecretsUnavailableError].
+- On Linux, secrets are stored using the Secret Service, which desktops such as GNOME and KDE provide. If the user's keyring is locked, they're asked to unlock it. If no Secret Service is running, such as in a session over SSH, calls raise [`SecretsUnavailableError`][toga.services.secrets.SecretsUnavailableError].
 - The Textual backend uses the secure storage of the platform it's running on.
 
 ## Reference
 
-::: toga.secrets.Secrets
+::: toga.services.secrets.Secrets
 
-::: toga.secrets.SecretsError
+::: toga.services.secrets.SecretsError
 
-::: toga.secrets.SecretsLockedError
+::: toga.services.secrets.SecretsLockedError
 
-::: toga.secrets.UnreadableSecretError
+::: toga.services.secrets.UnreadableSecretError
 
-::: toga.secrets.SecretsUnavailableError
+::: toga.services.secrets.SecretsUnavailableError

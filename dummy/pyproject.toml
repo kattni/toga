@@ -63,13 +63,15 @@ Font = "toga_dummy.fonts:Font"
 Icon = "toga_dummy.icons:Icon"
 Image = "toga_dummy.images:Image"
 Paths = "toga_dummy.paths:Paths"
-Secrets = "toga_dummy.secrets:Secrets"
 dialogs = "toga_dummy.dialogs"
 resources = "toga_dummy.resources"
 
 # Hardware
 Camera = "toga_dummy.hardware.camera:Camera"
 Location = "toga_dummy.hardware.location:Location"
+
+# Services
+Secrets = "toga_dummy.services.secrets:Secrets"
 
 # Status Icons
 MenuStatusIcon = "toga_dummy.statusicons:MenuStatusIcon"

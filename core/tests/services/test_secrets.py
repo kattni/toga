@@ -1,13 +1,17 @@
 import pytest
 from keyring.errors import KeyringError, KeyringLocked, PasswordDeleteError
 
-from toga.secrets import (
+from toga.services.secrets import (
     SecretsError,
     SecretsLockedError,
     SecretsUnavailableError,
     UnreadableSecretError,
 )
-from toga_dummy.secrets import DummyBackendError, DummyKeyring, DummyUnreadableError
+from toga_dummy.services.secrets import (
+    DummyBackendError,
+    DummyKeyring,
+    DummyUnreadableError,
+)
 
 
 async def test_secrets(app):

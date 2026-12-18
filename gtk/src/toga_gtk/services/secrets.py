@@ -1,6 +1,6 @@
 from keyring.backends.SecretService import Keyring
 
-from toga.secrets import KeyringSecrets
+from toga.services.secrets import KeyringSecrets
 
 
 class Secrets(KeyringSecrets):

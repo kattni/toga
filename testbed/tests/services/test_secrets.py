@@ -1,4 +1,4 @@
-from .conftest import skip_on_backends
+from ..conftest import skip_on_backends
 
 skip_on_backends(
     "toga_android",

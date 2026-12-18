@@ -66,13 +66,15 @@ Font = "toga_winforms.fonts:Font"
 Icon = "toga_winforms.icons:Icon"
 Image = "toga_winforms.images:Image"
 Paths = "toga_winforms.paths:Paths"
-Secrets = "toga_winforms.secrets:Secrets"
 dialogs = "toga_winforms.dialogs"
 resources = "toga_winforms.resources"
 
 # Hardware
 # Camera = "toga_winforms.hardware.camera:Camera"
 # Location = "toga_winforms.hardware.location:Location"
+
+# Services
+Secrets = "toga_winforms.services.secrets:Secrets"
 
 # Status Icons
 MenuStatusIcon = "toga_winforms.statusicons:MenuStatusIcon"

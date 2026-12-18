@@ -56,13 +56,15 @@ Command = "toga_qt.command:Command"
 Font = "toga_qt.fonts:Font"
 Icon = "toga_qt.icons:Icon"
 Image = "toga_qt.images:Image"
-Secrets = "toga_qt.secrets:Secrets"
 dialogs = "toga_qt.dialogs"
 resources = "toga_qt.resources"
 
 # Hardware
 # Camera = "toga_qt.hardware.camera:Camera"
 # Location = "toga_qt.hardware.location:Location"
+
+# Services
+Secrets = "toga_qt.services.secrets:Secrets"
 
 # Status Icons
 MenuStatusIcon = "toga_qt.statusicons:MenuStatusIcon"

@@ -27,7 +27,7 @@ if TYPE_CHECKING:
     from toga.hardware.location import Location
     from toga.icons import IconContentT
     from toga.screens import Screen
-    from toga.secrets import Secrets
+    from toga.services.secrets import Secrets
     from toga.widgets.base import Widget
 
 
@@ -782,7 +782,7 @@ class App:
         except AttributeError:
             # Instantiate the secret store for this app on first access. This will
             # raise an exception if the platform doesn't implement the Secrets API.
-            from .secrets import Secrets
+            from .services.secrets import Secrets
 
             self._secrets = Secrets(self)
             return self._secrets

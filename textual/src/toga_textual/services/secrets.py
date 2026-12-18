@@ -1,6 +1,6 @@
 import sys
 
-from toga.secrets import KeyringSecrets
+from toga.services.secrets import KeyringSecrets
 
 # Textual runs in a terminal, so it uses the secure storage of whichever platform
 # it's running on.
