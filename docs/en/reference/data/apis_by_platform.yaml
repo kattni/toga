@@ -356,6 +356,7 @@ Hardware:
       - web
       - textual
 
+
 Services:
   Secrets:
     description: Storage for passwords and tokens in the platform's secure storage.
