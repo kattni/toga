@@ -34,6 +34,8 @@ If the platform's secure storage reports a failure, the call raises a [`SecretsE
 - On macOS, secrets are stored as password items in the user's login keychain. If the keychain is locked, macOS asks the user to unlock it.
 - On Windows, secrets are stored in the Credential Manager.
 - On Linux, secrets are stored using the Secret Service, which desktops such as GNOME and KDE provide. If the user's keyring is locked, they're asked to unlock it. If no Secret Service is running, such as in a session over SSH, calls raise [`SecretsUnavailableError`][toga.services.secrets.SecretsUnavailableError].
+- On iOS, secrets are stored as password items in the Keychain. They stay on the device: they aren't synced by iCloud Keychain, or restored onto a different device from a backup. They can be read while the device is locked, but not until it has been unlocked once since it restarted; until then, calls raise [`SecretsLockedError`][toga.services.secrets.SecretsLockedError]. iOS doesn't delete an app's secrets when the app is uninstalled, so a reinstalled app may find secrets stored by an earlier installation.
+- On Android, secrets are encrypted with a key held in the Android Keystore, and stored in a file that Android never backs up. They're deleted when the app is uninstalled. If a secret can't be read, such as after the key is lost, calls raise [`UnreadableSecretError`][toga.services.secrets.UnreadableSecretError] until the secret is deleted or replaced.
 - The Textual backend uses the secure storage of the platform it's running on.
 
 ## Reference

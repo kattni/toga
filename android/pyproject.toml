@@ -71,6 +71,9 @@ resources = "toga_android.resources"
 Camera = "toga_android.hardware.camera:Camera"
 Location = "toga_android.hardware.location:Location"
 
+# Services
+Secrets = "toga_android.services.secrets:Secrets"
+
 # Status Icons
 MenuStatusIcon = "toga_android.statusicons:MenuStatusIcon"
 SimpleStatusIcon = "toga_android.statusicons:SimpleStatusIcon"
@@ -112,6 +115,7 @@ root = ".."
 
 [tool.setuptools_dynamic_dependencies]
 dependencies = [
+    "keyrings.mobile >= 0.1.0.dev0",
     "toga-core == {version}",
 ]
 

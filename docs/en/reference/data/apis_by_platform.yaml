@@ -363,6 +363,4 @@ Services:
     beta:
       - textual
     unsupported:
-      - iOS
-      - android
       - web
