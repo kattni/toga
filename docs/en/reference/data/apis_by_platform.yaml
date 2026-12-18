@@ -56,6 +56,18 @@ Application components:
     description: Details about the platform on which the app is running.
     display: Table
 
+  Secrets:
+    description: Storage for passwords and tokens in the platform's secure storage.
+    unsupported:
+      - cocoa
+      - gtk
+      - qt
+      - winforms
+      - iOS
+      - android
+      - textual
+      - web
+
 Widgets:
   ActivityIndicator:
     description: An activity indicator for a task of indeterminate length.

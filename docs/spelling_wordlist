@@ -101,6 +101,7 @@ iOS
 iPadOS
 iterable
 KDE
+keychain
 KWin
 libadwaita
 libhelium
@@ -234,6 +235,7 @@ UIKit
 UnknownFontError
 unminimized
 unselectable
+UTF
 validator
 validators
 value's
