@@ -56,6 +56,7 @@ Command = "toga_qt.command:Command"
 Font = "toga_qt.fonts:Font"
 Icon = "toga_qt.icons:Icon"
 Image = "toga_qt.images:Image"
+Secrets = "toga_qt.secrets:Secrets"
 dialogs = "toga_qt.dialogs"
 resources = "toga_qt.resources"
 
@@ -104,6 +105,7 @@ root = ".."
 
 [tool.setuptools_dynamic_dependencies]
 dependencies = [
+    "keyring >= 25.0",
     "platformdirs >= 4.1",
     "qasync == 0.28.0",
     "toga-core == {version}",

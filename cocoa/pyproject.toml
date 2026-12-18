@@ -65,6 +65,7 @@ Font = "toga_cocoa.fonts:Font"
 Icon = "toga_cocoa.icons:Icon"
 Image = "toga_cocoa.images:Image"
 Paths = "toga_cocoa.paths:Paths"
+Secrets = "toga_cocoa.secrets:Secrets"
 dialogs = "toga_cocoa.dialogs"
 resources = "toga_cocoa.resources"
 
@@ -114,6 +115,7 @@ root = ".."
 [tool.setuptools_dynamic_dependencies]
 dependencies = [
     "fonttools >= 4.42.1, < 5.0.0",
+    "keyring >= 25.0",
     "platformdirs >= 4.1",
     "rubicon-objc >= 0.6.0, < 0.7.0",
     "toga-core == {version}",

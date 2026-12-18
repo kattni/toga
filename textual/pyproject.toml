@@ -68,6 +68,7 @@ Font = "toga_textual.fonts:Font"
 Icon = "toga_textual.icons:Icon"
 # Image = "toga_textual.images:Image"
 Paths = "toga_textual.paths:Paths"
+Secrets = "toga_textual.secrets:Secrets"
 dialogs = "toga_textual.dialogs"
 resources = "toga_textual.resources"
 
@@ -116,6 +117,7 @@ root = ".."
 
 [tool.setuptools_dynamic_dependencies]
 dependencies = [
+    "keyring >= 25.0",
     "platformdirs >= 4.1",
     "textual >= 3.2.0, < 4.0.0",
     "toga-core == {version}",

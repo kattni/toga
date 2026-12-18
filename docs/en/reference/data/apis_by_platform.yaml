@@ -58,14 +58,11 @@ Application components:
 
   Secrets:
     description: Storage for passwords and tokens in the platform's secure storage.
+    beta:
+      - textual
     unsupported:
-      - cocoa
-      - gtk
-      - qt
-      - winforms
       - iOS
       - android
-      - textual
       - web
 
 Widgets:
