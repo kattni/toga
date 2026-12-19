@@ -182,7 +182,7 @@ async def test_scroll(widget, probe):
     assert probe.scroll_position <= 0
 
 
-async def test_select(widget, probe, source, on_select_handler):
+async def test_select(widget, probe, source, on_select_handler, other_probe):
     """Rows can be selected"""
     # Initial selection is empty
     assert widget.selection is None
@@ -205,6 +205,15 @@ async def test_select(widget, probe, source, on_select_handler):
     assert widget.selection == source[2]
     on_select_handler.assert_called_with(widget)
     on_select_handler.reset_mock()
+
+    # The selected row is still drawn when the DetailedList loses focus
+    await other_probe.ensure_focus()
+    await probe.redraw("Row is selected but DetailedList is not focused", delay=0.1)
+    assert widget.selection == source[2]
+
+    await probe.select_row(2)
+    await probe.redraw("Row is selected and DetailedList regained focus")
+    assert widget.selection == source[2]
 
 
 async def test_deselect(widget, probe):
@@ -361,6 +370,7 @@ async def test_refresh(widget, probe):
 async def test_actions(
     widget,
     probe,
+    on_select_handler,
     on_primary_action_handler,
     on_secondary_action_handler,
 ):
@@ -405,3 +415,9 @@ async def test_actions(
     await probe.redraw("A primary action was performed on row 6")
     on_primary_action_handler.assert_called_once_with(widget, row=widget.data[6])
     on_primary_action_handler.reset_mock()
+
+    # Showing a row's actions doesn't select it, unless the backend selects the
+    # row as part of showing its actions.
+    if not probe.row_selected_on_action:
+        assert widget.selection is None
+        on_select_handler.assert_not_called()

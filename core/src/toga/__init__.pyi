@@ -30,6 +30,7 @@ from toga.services.alarms import Notification as Notification
 from toga.services.push import PushMessage as PushMessage
 from toga.statusicons import MenuStatusIcon as MenuStatusIcon
 from toga.statusicons import SimpleStatusIcon as SimpleStatusIcon
+from toga.types import GeoPosition as GeoPosition
 from toga.types import LatLng as LatLng
 from toga.types import Position as Position
 from toga.types import Size as Size
