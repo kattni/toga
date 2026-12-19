@@ -8,7 +8,9 @@ from android.media import RingtoneManager
 from android.os import Build, Bundle
 from android.util import TypedValue
 from android.view import Menu, MenuItem
+from android.widget import TextView
 from androidx.activity import OnBackPressedDispatcherKt
+from androidx.appcompat import R as AppCompatR
 from androidx.core.content import ContextCompat
 from androidx.core.util import Consumer
 from androidx.savedstate import SavedStateRegistry
@@ -28,6 +30,7 @@ import toga
 from toga.command import Group, Separator
 from toga.constants import PushDelivery
 from toga.dialogs import InfoDialog
+from toga_android.fonts import px_to_sp
 from toga_android.libs.webbrowser import register_webbrowser
 
 from .libs import events
@@ -308,6 +311,21 @@ class App:
         # Call user code to populate the main window
         self.interface._startup()
 
+        # AppCompat sizes the app bar's title when the title is first set, and doesn't
+        # resize it when the font scale changes. It doesn't expose the title's TextView,
+        # but that's the app bar's only TextView, so keep it, with its size in SP.
+        app_bar = self.native.findViewById(AppCompatR.id.action_bar)
+        app_bar_views = (
+            [app_bar.getChildAt(index) for index in range(app_bar.getChildCount())]
+            if app_bar
+            else []
+        )
+        self._title_text_sizes = [
+            (view, px_to_sp(view.getTextSize()))
+            for view in app_bar_views
+            if isinstance(view, TextView)
+        ]
+
         # A tap on an alarm's or push message's notification opens MainActivity with
         # the alarm's or message's ID, and a link opens it with the link's URL. If the
         # app is running, the intent arrives through this listener; otherwise, it's the
@@ -414,14 +432,17 @@ class App:
 
     def android_onConfigurationChanged(self, new_config):
         """Invoked by `onConfigurationChanged()`. By default, if the system font scale
-        has changed, this reapplies the font of every widget in a window at the new
-        scale. Widgets that aren't in a window catch up when they're added to one."""
+        has changed, this reapplies the font of every widget in a window, and the size
+        of the app bar's title, at the new scale. Widgets that aren't in a window catch
+        up when they're added to one."""
         # The testbed can only simulate font scale changes, not other configuration
         # changes such as rotation, so it can't cover the case where this is false.
         if new_config.fontScale != self._font_scale:  # pragma: no branch
             self._font_scale = new_config.fontScale
             for widget in self.interface.widgets:
                 widget._impl.update_font_scale(self._font_scale)
+            for view, size in self._title_text_sizes:
+                view.setTextSize(TypedValue.COMPLEX_UNIT_SP, size)
 
     def android_handleOnBackPressed(self):
         """Invoked by `handleOnBackPressed()` on `back_callback`, when the user
