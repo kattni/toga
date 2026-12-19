@@ -94,6 +94,7 @@ HTTPS
 httpx
 ICNS
 ICO
+iCloud
 IDEs
 ImageT
 ImageView
@@ -106,6 +107,9 @@ iterable
 JSON
 JWT
 KDE
+keychain
+keyring
+Keystore
 KWin
 libadwaita
 libhelium
@@ -241,6 +245,7 @@ UIKit
 UnknownFontError
 unminimized
 unselectable
+UTF
 validator
 validators
 value's

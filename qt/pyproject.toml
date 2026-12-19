@@ -63,6 +63,9 @@ resources = "toga_qt.resources"
 # Camera = "toga_qt.hardware.camera:Camera"
 # Location = "toga_qt.hardware.location:Location"
 
+# Services
+Secrets = "toga_qt.services.secrets:Secrets"
+
 # Status Icons
 MenuStatusIcon = "toga_qt.statusicons:MenuStatusIcon"
 SimpleStatusIcon = "toga_qt.statusicons:SimpleStatusIcon"
@@ -104,6 +107,7 @@ root = ".."
 
 [tool.setuptools_dynamic_dependencies]
 dependencies = [
+    "keyring >= 25.0",
     "platformdirs >= 4.1",
     "qasync == 0.28.0",
     "toga-core == {version}",

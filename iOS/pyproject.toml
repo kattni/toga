@@ -76,6 +76,7 @@ Location = "toga_iOS.hardware.location:Location"
 Alarms = "toga_iOS.services.alarms:Alarms"
 Calendar = "toga_iOS.services.calendar:Calendar"
 Push = "toga_iOS.services.push:Push"
+Secrets = "toga_iOS.services.secrets:Secrets"
 
 # Status Icons
 MenuStatusIcon = "toga_iOS.statusicons:MenuStatusIcon"
@@ -119,6 +120,7 @@ root = ".."
 [tool.setuptools_dynamic_dependencies]
 dependencies = [
     "fonttools >= 4.42.1, < 5.0.0",
+    "keyrings.mobile >= 0.1.0.dev0",
     "rubicon-objc >= 0.6.0, < 0.7.0",
     "toga-core == {version}",
 ]

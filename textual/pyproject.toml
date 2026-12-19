@@ -75,6 +75,9 @@ resources = "toga_textual.resources"
 # Camera = "toga_textual.hardware.camera:Camera"
 #Location = "toga_textual.hardware.location:Location"
 
+# Services
+Secrets = "toga_textual.services.secrets:Secrets"
+
 # Status Icons
 MenuStatusIcon = "toga_textual.statusicons:MenuStatusIcon"
 SimpleStatusIcon = "toga_textual.statusicons:SimpleStatusIcon"
@@ -116,6 +119,7 @@ root = ".."
 
 [tool.setuptools_dynamic_dependencies]
 dependencies = [
+    "keyring >= 25.0",
     "platformdirs >= 4.1",
     "textual >= 3.2.0, < 4.0.0",
     "toga-core == {version}",

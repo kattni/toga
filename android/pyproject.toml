@@ -75,6 +75,7 @@ Location = "toga_android.hardware.location:Location"
 Alarms = "toga_android.services.alarms:Alarms"
 Calendar = "toga_android.services.calendar:Calendar"
 Push = "toga_android.services.push:Push"
+Secrets = "toga_android.services.secrets:Secrets"
 
 # Status Icons
 MenuStatusIcon = "toga_android.statusicons:MenuStatusIcon"
@@ -117,6 +118,7 @@ root = ".."
 
 [tool.setuptools_dynamic_dependencies]
 dependencies = [
+    "keyrings.mobile >= 0.1.0.dev0",
     "toga-core == {version}",
 ]
 

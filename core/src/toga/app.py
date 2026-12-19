@@ -31,6 +31,7 @@ if TYPE_CHECKING:
     from toga.services.alarms import Alarm, Alarms, OnAlarmHandler
     from toga.services.calendar import Calendar
     from toga.services.push import OnPushHandler, Push, PushMessage
+    from toga.services.secrets import Secrets
     from toga.widgets.base import Widget
 
 
@@ -145,6 +146,7 @@ class App:
     _calendar: Calendar
     _camera: Camera
     _location: Location
+    _secrets: Secrets
     _main_window: Window | str | None
     _push: Push
     _running_tasks: ClassVar[set[asyncio.Task]] = set()
@@ -849,6 +851,20 @@ class App:
     def screens(self) -> list[Screen]:
         """Returns a list of available screens."""
         return [screen.interface for screen in self._impl.get_screens()]
+
+    @property
+    def secrets(self) -> Secrets:
+        """The platform's secure storage for the app's secrets, such as passwords and
+        tokens."""
+        try:
+            return self._secrets
+        except AttributeError:
+            # Instantiate the secret store for this app on first access. This will
+            # raise an exception if the platform doesn't implement the Secrets API.
+            from .services.secrets import Secrets
+
+            self._secrets = Secrets(self)
+            return self._secrets
 
     @property
     def status_icons(self) -> StatusIconSet:
