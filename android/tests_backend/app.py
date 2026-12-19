@@ -2,9 +2,12 @@ from pathlib import Path
 
 import pytest
 from android import R
+from android.content import Intent
+from android.net import Uri
 from org.beeware.android import MainActivity
 
 from toga import Group
+from toga_android.app import NewIntentListener
 
 from .dialogs import DialogsMixin
 from .probe import BaseProbe
@@ -134,6 +137,20 @@ class AppProbe(BaseProbe, DialogsMixin):
 
     def terminate(self):
         pytest.xfail("Can't simulate this action without killing the app")
+
+    def open_url(self, url):
+        """Open a link to the running app, as Android does."""
+        listener = NewIntentListener(self.app._impl)
+        # Reopening the app from Recents repeats the link that started it, which
+        # isn't opened again.
+        repeat = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        repeat.addFlags(Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY)
+        listener.accept(repeat)
+
+        intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        listener.accept(intent)
+        # The link is only opened once, even if the activity is recreated.
+        assert intent.getAction() is None
 
     def rotate(self):
         self.native.findViewById(

@@ -2,15 +2,16 @@ import asyncio
 import warnings
 from typing import ClassVar
 
-from android.content import Context
+from android.content import Context, Intent
 from android.graphics.drawable import BitmapDrawable
 from android.media import RingtoneManager
-from android.os import Build
+from android.os import Build, Bundle
 from android.util import TypedValue
 from android.view import Menu, MenuItem
 from androidx.activity import OnBackPressedDispatcherKt
 from androidx.core.content import ContextCompat
 from androidx.core.util import Consumer
+from androidx.savedstate import SavedStateRegistry
 from java import dynamic_proxy
 from kotlin import Unit
 from kotlin.jvm.functions import Function1
@@ -242,6 +243,17 @@ class NewIntentListener(dynamic_proxy(Consumer)):
         self.impl._handle_intent(intent)
 
 
+# The key of the activity's saved state that marks its intent as handled.
+INTENT_HANDLED = "org.beeware.toga.INTENT_HANDLED"
+
+
+class IntentHandled(dynamic_proxy(SavedStateRegistry.SavedStateProvider)):
+    # Android only saves the activity's state when it stops the activity, which the
+    # testbed doesn't do.
+    def saveState(self):  # pragma: no cover
+        return Bundle()
+
+
 class App:
     # Android apps exit when the last window is closed
     CLOSE_ON_LAST_WINDOW = True
@@ -297,12 +309,20 @@ class App:
         self.interface._startup()
 
         # A tap on an alarm's or push message's notification opens MainActivity with
-        # the alarm's or message's ID. If the app is running, the intent arrives
-        # through this listener; otherwise, it's the intent that launched the app.
+        # the alarm's or message's ID, and a link opens it with the link's URL. If the
+        # app is running, the intent arrives through this listener; otherwise, it's the
+        # intent that launched the app.
         self.native.addOnNewIntentListener(NewIntentListener(self))
-        self._handle_intent(self.native.getIntent())
+        # The testbed can't restore its own activity, so the intent is never handled
+        # already.
+        if not self._intent_handled():  # pragma: no branch
+            self._handle_intent(self.native.getIntent())
 
     def _handle_intent(self, intent):
+        # Reopening the app from Recents, after Back has closed it, repeats the intent
+        # that started it, which has already been delivered.
+        if intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY:
+            return
         # Don't deliver the same tap again if the activity is recreated.
         if (id := intent.getStringExtra(ALARM_ID_EXTRA)) is not None:
             intent.removeExtra(ALARM_ID_EXTRA)
@@ -311,6 +331,22 @@ class App:
             message = tapped_message(intent)
             intent.removeExtra(MESSAGE_ID_EXTRA)
             self.interface.push._received(message, PushDelivery.ACTIVATED)
+        elif intent.getAction() == Intent.ACTION_VIEW and intent.getData() is not None:
+            url = intent.getData().toString()
+            intent.setAction(None)
+            self.interface._open_url(url)
+
+    def _intent_handled(self):
+        """Whether the intent that started the activity has already been handled.
+
+        If Android stops the app while it's in the background, it restores the
+        activity, with the same intent, when the user returns to it. The activity's
+        saved state shows that the intent has already been handled.
+        """
+        registry = self.native.getSavedStateRegistry()
+        handled = registry.consumeRestoredStateForKey(INTENT_HANDLED) is not None
+        registry.registerSavedStateProvider(INTENT_HANDLED, IntentHandled())
+        return handled
 
     def _uses_material2_theme(self):
         # Material 2 themes set `isMaterialTheme`; Material 3 themes inherit it, and

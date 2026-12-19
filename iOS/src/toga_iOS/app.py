@@ -7,6 +7,7 @@ import toga
 from toga_iOS import libs as iOS
 from toga_iOS.libs import (
     NSNotificationCenter,
+    NSUserActivityTypeBrowsingWeb,
     UIContentSizeCategoryDidChangeNotification,
     UIResponder,
     UISceneConfiguration,
@@ -19,6 +20,17 @@ from toga_iOS.libs import (
 
 from .screens import Screen as ScreenImpl
 from .services.alarms import TogaNotificationDelegate
+
+
+def open_links(url_contexts, user_activities):
+    """Pass links to the app: links with the app's own URL scheme, as a list of
+    `UIOpenURLContext`, and universal links, as a list of `NSUserActivity`."""
+    for context in url_contexts:
+        App.app.interface._open_url(str(context.URL.absoluteString))
+    for activity in user_activities:
+        # Other kinds of activity, such as Handoff, aren't links.
+        if activity.activityType == NSUserActivityTypeBrowsingWeb:
+            App.app.interface._open_url(str(activity.webpageURL.absoluteString))
 
 
 class PythonSceneDelegate(UIResponder, protocols=(UIWindowSceneDelegate,)):
@@ -35,6 +47,24 @@ class PythonSceneDelegate(UIResponder, protocols=(UIWindowSceneDelegate,)):
 
         self.window = window
         window.makeKeyAndVisible()
+
+        # A link that started the app. If the app is already running, links arrive
+        # through scene:openURLContexts: and scene:continueUserActivity: instead.
+        # Each set is nil if it's empty.
+        contexts = options.URLContexts
+        activities = options.userActivities
+        open_links(
+            contexts.allObjects() if contexts else [],
+            activities.allObjects() if activities else [],
+        )
+
+    @objc_method
+    def scene_openURLContexts_(self, scene, URLContexts) -> None:
+        open_links(URLContexts.allObjects(), [])
+
+    @objc_method
+    def scene_continueUserActivity_(self, scene, userActivity) -> None:
+        open_links([], [userActivity])
 
     @objc_method
     def sceneDidBecomeActive_(self, scene) -> None:
