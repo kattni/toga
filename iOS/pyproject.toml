@@ -74,6 +74,7 @@ Location = "toga_iOS.hardware.location:Location"
 
 # Services
 Alarms = "toga_iOS.services.alarms:Alarms"
+Calendar = "toga_iOS.services.calendar:Calendar"
 Push = "toga_iOS.services.push:Push"
 
 # Status Icons

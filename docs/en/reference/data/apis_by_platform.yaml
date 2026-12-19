@@ -368,6 +368,17 @@ Services:
       - web
       - textual
 
+  Calendar:
+    description: A service for adding events to the user's calendar.
+    display: table
+    unsupported:
+      - cocoa
+      - gtk
+      - qt
+      - winforms
+      - web
+      - textual
+
   Push:
     description: Messages sent to the app by its server.
     unsupported:

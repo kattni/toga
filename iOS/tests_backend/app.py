@@ -1,15 +1,21 @@
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 from rubicon.objc import NSObject, ObjCClass, objc_property
 
+from toga_iOS import libs as iOS
 from toga_iOS.libs import (
     NSURL,
+    EKEventEditViewAction,
+    NSDate,
     NSFileManager,
+    NSRunLoop,
     NSSearchPathDirectory,
     NSSearchPathDomainMask,
     NSUserActivityTypeBrowsingWeb,
     UIApplication,
+    UIViewController,
 )
 
 from .dialogs import DialogsMixin
@@ -30,6 +36,7 @@ class AppProbe(BaseProbe, DialogsMixin):
     edit_menu_noop_enabled = False
     supports_psutil = False
     beep_delay = 0.1
+    calendar_event_canceled_result = False
 
     # iOS doesn't have user-space folders.
     desktop_path = None
@@ -138,3 +145,49 @@ class AppProbe(BaseProbe, DialogsMixin):
 
     async def assert_event_loop(self):
         pytest.skip("Test not implemented for this platform")
+
+    def setup_calendar_event_result(self, monkeypatch, action):
+        if action == "no app":
+            pytest.skip("The calendar event editor is part of iOS")
+
+        # The real editor runs in another process, which can take more than a second
+        # to start, and it can't be closed until it has appeared. Show a plain view
+        # controller in its place.
+        editor = UIViewController.new()
+        monkeypatch.setattr(
+            iOS, "EKEventEditViewController", Mock(**{"new.return_value": editor})
+        )
+
+        calendar = self.app.calendar._impl
+        orig_add_event = calendar.add_event
+
+        def automated_add_event(result, **kwargs):
+            orig_add_event(result, **kwargs)
+
+            # The editor slides into view. Wait for it to finish appearing, without
+            # blocking the event loop; it can't be closed until then.
+            NSRunLoop.currentRunLoop.runUntilDate(
+                NSDate.dateWithTimeIntervalSinceNow(1.0)
+            )
+            try:
+                root_controller = (
+                    self.app.current_window._impl.native.rootViewController
+                )
+                assert root_controller.presentedViewController == editor, (
+                    "The calendar event editor isn't displayed"
+                )
+                # Close the editor without animating, so the next test can present,
+                # then finish it the way the editor would.
+                root_controller.dismissViewControllerAnimated(False, completion=None)
+                editor.editViewDelegate.eventEditViewController(
+                    editor,
+                    didCompleteWithAction=(
+                        EKEventEditViewAction.Saved
+                        if action == "save"
+                        else EKEventEditViewAction.Canceled
+                    ),
+                )
+            except Exception as e:
+                result.set_exception(e)
+
+        monkeypatch.setattr(calendar, "add_event", automated_add_event)

@@ -73,6 +73,7 @@ Location = "toga_android.hardware.location:Location"
 
 # Services
 Alarms = "toga_android.services.alarms:Alarms"
+Calendar = "toga_android.services.calendar:Calendar"
 Push = "toga_android.services.push:Push"
 
 # Status Icons

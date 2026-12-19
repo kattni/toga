@@ -72,6 +72,7 @@ Location = "toga_dummy.hardware.location:Location"
 
 # Services
 Alarms = "toga_dummy.services.alarms:Alarms"
+Calendar = "toga_dummy.services.calendar:Calendar"
 Push = "toga_dummy.services.push:Push"
 
 # Status Icons

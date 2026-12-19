@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from toga.icons import IconContentT
     from toga.screens import Screen
     from toga.services.alarms import Alarm, Alarms, OnAlarmHandler
+    from toga.services.calendar import Calendar
     from toga.services.push import OnPushHandler, Push, PushMessage
     from toga.widgets.base import Widget
 
@@ -141,6 +142,7 @@ class App:
     """
     _impl: Any
     _alarms: Alarms
+    _calendar: Calendar
     _camera: Camera
     _location: Location
     _main_window: Window | str | None
@@ -767,6 +769,20 @@ class App:
 
             self._alarms = Alarms(self)
             return self._alarms
+
+    @property
+    def calendar(self) -> Calendar:
+        """A service for adding events to the user's calendar."""
+        try:
+            return self._calendar
+        except AttributeError:
+            # Instantiate the calendar service for this app on first access
+            # This will raise an exception if the platform doesn't implement
+            # the Calendar API.
+            from .services.calendar import Calendar
+
+            self._calendar = Calendar(self)
+            return self._calendar
 
     @property
     def camera(self) -> Camera:
