@@ -54,6 +54,14 @@ class TextInput(Widget):
         # Textual has no hint for password managers, so autofill has no effect.
         pass
 
+    def set_autocorrect(self, value):
+        # Textual has no autocorrect or automatic capitals, so this has no effect.
+        pass
+
+    def set_autocapitalize(self, value):
+        # Textual has no autocorrect or automatic capitals, so this has no effect.
+        pass
+
     def get_value(self):
         return self.native.value
 

@@ -7,6 +7,7 @@ from toga.constants import CENTER, Autofill
 from toga.style import Pack
 from toga.style.pack import RIGHT, SERIF
 
+from ..conftest import skip_on_platforms
 from ..data import TEXTS
 from .conftest import build_cleanup_test
 from .probe import get_probe
@@ -85,6 +86,26 @@ async def test_autofill(widget, probe):
         widget.autofill = value
         await probe.redraw(f"Autofill is {value}")
         assert widget.autofill == value
+
+
+async def test_autocorrect_autocapitalize(widget, probe):
+    "Autocorrect and automatic capitals can be turned off and on again"
+    skip_on_platforms(
+        "macOS",
+        "linux",
+        "freeBSD",
+        "windows",
+        reason="Autocorrect and automatic capitals only have an effect on mobile",
+    )
+    assert probe.autocorrect
+    assert probe.autocapitalize
+
+    for value in [False, True]:
+        widget.autocorrect = value
+        widget.autocapitalize = value
+        await probe.redraw(f"Autocorrect and automatic capitals set to {value}")
+        assert probe.autocorrect == value
+        assert probe.autocapitalize == value
 
 
 async def test_on_change_programmatic(widget, probe, on_change, focused, placeholder):

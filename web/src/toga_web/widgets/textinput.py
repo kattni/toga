@@ -47,6 +47,14 @@ class TextInput(Widget):
         else:
             self.native.setAttribute("autocomplete", AUTOCOMPLETE[value])
 
+    def set_autocorrect(self, value):
+        # Not implemented yet: HTML's autocorrect attribute could provide this.
+        pass
+
+    def set_autocapitalize(self, value):
+        # Not implemented yet: HTML's autocapitalize attribute could provide this.
+        pass
+
     def get_value(self):
         return self.native.value
 

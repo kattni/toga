@@ -22,6 +22,7 @@ from toga_iOS.libs import (
     UIControlEventEditingChanged,
     UILabel,
     UITextAutocapitalizationType,
+    UITextAutocorrectionType,
     UITextBorderStyle,
     UITextContentTypeEmailAddress,
     UITextContentTypeNewPassword,
@@ -37,6 +38,36 @@ TEXT_CONTENT_TYPES = {
     Autofill.CURRENT_PASSWORD: UITextContentTypePassword,
     Autofill.NEW_PASSWORD: UITextContentTypeNewPassword,
 }
+
+
+# UITextField and UITextView share these text input traits. Rubicon can't set them as
+# properties, so they're set with messages. See Rubicon #96.
+def set_autocorrection_type(native, value):
+    autocorrection = (
+        UITextAutocorrectionType.Default if value else UITextAutocorrectionType.No
+    )
+    send_message(
+        native,
+        "setAutocorrectionType:",
+        autocorrection.value,
+        restype=None,
+        argtypes=[NSInteger],
+    )
+
+
+def set_autocapitalization_type(native, value):
+    autocapitalization = (
+        UITextAutocapitalizationType.Sentences
+        if value
+        else UITextAutocapitalizationType.None_
+    )
+    send_message(
+        native,
+        "setAutocapitalizationType:",
+        autocapitalization.value,
+        restype=None,
+        argtypes=[NSInteger],
+    )
 
 
 class TogaTextField(UITextField):
@@ -65,6 +96,10 @@ class TogaTextField(UITextField):
 
 class TextInput(DismissableWidget):
     def create(self):
+        # Autofill hints and autocapitalize both decide whether to capitalize.
+        self._autofill = None
+        self._autocapitalize = True
+
         self.native = TogaTextField.new()
         self.native.interface = self.interface
         self.native.impl = self
@@ -153,19 +188,22 @@ class TextInput(DismissableWidget):
             restype=None,
             argtypes=[objc_id],
         )
+        self._autofill = value
+        self._set_autocapitalization()
+
+    def set_autocorrect(self, value):
+        set_autocorrection_type(self.native, value)
+
+    def set_autocapitalize(self, value):
+        self._autocapitalize = value
+        self._set_autocapitalization()
+
+    def _set_autocapitalization(self):
         # iOS capitalizes the first letter by default, which account names, email
-        # addresses and passwords don't want.
-        autocapitalization = (
-            UITextAutocapitalizationType.Sentences
-            if value is None
-            else UITextAutocapitalizationType.None_
-        )
-        send_message(
-            self.native,
-            "setAutocapitalizationType:",
-            autocapitalization.value,
-            restype=None,
-            argtypes=[NSInteger],
+        # addresses and passwords don't want, so an input with an autofill hint is
+        # never capitalized.
+        set_autocapitalization_type(
+            self.native, self._autocapitalize and self._autofill is None
         )
 
     def get_value(self):

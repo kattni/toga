@@ -54,6 +54,14 @@ class TextInput(Widget):
         # Qt has no hint for password managers, so autofill has no effect.
         pass
 
+    def set_autocorrect(self, value):
+        # Not implemented yet: Qt's input method hints could provide this.
+        pass
+
+    def set_autocapitalize(self, value):
+        # Not implemented yet: Qt's input method hints could provide this.
+        pass
+
     def set_text_align(self, value):
         self.native.setAlignment(qt_text_align(value, CENTER))
 

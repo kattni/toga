@@ -487,6 +487,12 @@ class UITextAutocapitalizationType(Enum):
     AllCharacters = 3
 
 
+class UITextAutocorrectionType(Enum):
+    Default = 0
+    No = 1
+    Yes = 2
+
+
 class UIKeyboardType(Enum):
     Default = 0
     ASCIICapable = 1

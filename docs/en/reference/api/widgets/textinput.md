@@ -25,6 +25,8 @@ username = toga.TextInput(autofill=Autofill.USERNAME)
 ## Notes
 
 - Although an error message is provided when validation fails, Toga does not guarantee that this error message will be displayed to the user.
+- Spelling correction and automatic capitals only have an effect on iOS and Android; other platforms ignore `autocorrect` and `autocapitalize`.
+    - On Android, turning off `autocorrect` also turns off the keyboard's word suggestions.
 - WinForms does not support the use of partially or fully transparent colors for the TextInput background. If a color with an alpha value is provided (including `TRANSPARENT`), the alpha channel will be ignored. A `TRANSPARENT` background will be rendered as white.
 - On WinForms, if a TextInput is given an explicit height, the rendered widget will not expand to fill that space. The widget will have the fixed height determined by the font used on the widget. In general, you should avoid setting a `height` style property on TextInput widgets.
 - `autofill` has no effect on GTK, Qt, Textual or WinForms. On Android, it needs Android 8.0 (API level 26) or later. On macOS, [`Autofill.EMAIL`][toga.constants.Autofill.EMAIL] and [`Autofill.NEW_PASSWORD`][toga.constants.Autofill.NEW_PASSWORD] need macOS 14 or later.
