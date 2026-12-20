@@ -17,6 +17,10 @@ asyncio
 awaitable
 backend
 backends
+Barcode
+Barcodes
+barcode
+barcodes
 Beancount
 Beanquick
 beeware
@@ -27,6 +31,8 @@ BMP
 Bugfixes
 builtins
 Cairo
+CameraPreview
+CameraX
 cancelled
 Chaquopy
 ChariotGazer
@@ -273,3 +279,4 @@ XDG
 Yeaw
 YYYY
 zoomable
+ZXing
