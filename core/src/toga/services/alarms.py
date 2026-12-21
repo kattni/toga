@@ -47,8 +47,8 @@ class Notification:
     """A notification to show to the user.
 
     A notification is an immutable value. Give one to
-    [`Alarms.schedule()`][toga.alarms.Alarms.schedule] to show it when the alarm
-    comes due.
+    [`Alarms.schedule()`][toga.services.alarms.Alarms.schedule] to show it when the
+    alarm comes due.
     """
 
     title: str
@@ -78,8 +78,9 @@ class OnAlarmHandler(Protocol):
 class Alarm:
     """An alarm that has been scheduled.
 
-    Alarms are created by [`Alarms.schedule()`][toga.alarms.Alarms.schedule]; don't
-    create them directly.
+    Alarms are created by
+    [`Alarms.schedule()`][toga.services.alarms.Alarms.schedule]; don't create them
+    directly.
     """
 
     def __init__(
@@ -316,6 +317,16 @@ class Alarms:
         """Cancel every pending alarm."""
         for id in list(self._alarms):
             self.cancel(id)
+
+    def stop_ringing(self) -> None:
+        """Stop any alarms that are ringing, and remove their notifications.
+
+        An [`ALARM`][toga.constants.NotificationLevel.ALARM] notification rings until
+        the user answers it. Call this when they answer it in the app instead, for
+        example with a button in the app's window. If nothing is ringing, this does
+        nothing.
+        """
+        self._impl.stop_ringing()
 
     def _handler_reference(self, handler: OnAlarmHandler | None) -> dict | None:
         """Make a reference to a handler that can be saved and looked up again after

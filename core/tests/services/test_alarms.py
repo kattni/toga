@@ -8,9 +8,9 @@ from types import MethodType
 import pytest
 
 import toga
-from toga import alarms as toga_alarms
 from toga.constants import AlarmDelivery, NotificationLevel
 from toga.platform import get_factory
+from toga.services import alarms as toga_alarms
 from toga_dummy.utils import (
     EventLog,
     assert_action_not_performed,
@@ -259,6 +259,12 @@ def test_cancel_and_clear(app, alarms):
     assert saved(app)["alarms"] == []
     with pytest.raises(KeyError):
         alarms["third"]
+
+
+def test_stop_ringing(app, alarms):
+    """The app can stop alarms that are ringing."""
+    alarms.stop_ringing()
+    assert_action_performed(alarms, "stop ringing")
 
 
 def test_timer(app, alarms, clock):

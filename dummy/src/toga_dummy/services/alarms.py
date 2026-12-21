@@ -1,6 +1,6 @@
 from toga.constants import NotificationLevel
 
-from .utils import LoggedObject
+from ..utils import LoggedObject
 
 
 class Alarms(LoggedObject):
@@ -27,6 +27,9 @@ class Alarms(LoggedObject):
     def cancel(self, id):
         self._action("cancel", id=id)
         self.registered.pop(id, None)
+
+    def stop_ringing(self):
+        self._action("stop ringing")
 
     def has_permission(self):
         self._action("has permission")
