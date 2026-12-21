@@ -5,9 +5,10 @@ from android.text import Layout, TextUtils
 from android.util import TypedValue
 from android.view import Gravity, View
 from android.widget import TextView
+from java.lang import Integer
 from travertino.size import at_least
 
-from toga.constants import JUSTIFY
+from toga.constants import JUSTIFY, PRE_WRAP
 from toga_android.colors import native_color
 from toga_android.fonts import px_to_sp
 
@@ -69,9 +70,12 @@ class Label(TextViewWidget):
         self.native.setText(value)
 
     def rehint(self):
-        # Don't let the TextView wrap the text onto lines that the label's height
-        # hides; the ellipsis shows that it's been cut off.
-        self.native.setMaxLines(len(self.interface.text.split("\n")))
+        wrap = self.interface.style.white_space == PRE_WRAP
+        # Unless the label wraps, don't let the TextView wrap the text onto lines that
+        # the label's height hides; the ellipsis shows that it's been cut off.
+        self.native.setMaxLines(
+            Integer.MAX_VALUE if wrap else len(self.interface.text.split("\n"))
+        )
         # Ask the Android TextView first for its minimum possible height.
         # This is the height with word-wrapping disabled.
         self.native.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
@@ -85,6 +89,19 @@ class Label(TextViewWidget):
         self.interface.intrinsic.width = self.scale_out(
             at_least(self.native.getMeasuredWidth()), ROUND_UP
         )
+        # TextView wraps its text by default; it only needs enough height.
+        self.interface.intrinsic.height_for_width = (
+            self.height_for_width if wrap else None
+        )
+
+    def height_for_width(self, width):
+        self.native.measure(
+            View.MeasureSpec.makeMeasureSpec(
+                self.scale_in(width), View.MeasureSpec.EXACTLY
+            ),
+            View.MeasureSpec.UNSPECIFIED,
+        )
+        return self.scale_out(self.native.getMeasuredHeight(), ROUND_UP)
 
     def set_text_align(self, value):
         self.set_textview_alignment(value, Gravity.TOP)
