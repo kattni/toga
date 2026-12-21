@@ -1,4 +1,3 @@
-import asyncio
 import shutil
 from datetime import timedelta
 from importlib import import_module
@@ -111,7 +110,7 @@ async def test_request_alarm_permission(app, alarms_probe, allow):
     assert app.alarms.has_alarm_permission == granted
 
 
-async def test_tap(app, alarms_probe):
+async def test_tap(app, alarms_probe, monkeypatch):
     """A tap on the notification of an alarm that came due while the app couldn't
     run code delivers the alarm as activated."""
     alarms_probe.grant_permission()
@@ -119,9 +118,11 @@ async def test_tap(app, alarms_probe):
         timedelta(seconds=1), on_alarm=handler, notification=toga.Notification("Tea")
     )
 
-    # The app goes to the background before the alarm comes due.
+    # The app goes to the background, and the alarm comes due. Move the clock,
+    # rather than waiting, so a real resume of the app can't deliver the alarm
+    # before the tap arrives.
     app.alarms._entered_background()
-    await asyncio.sleep(1.5)
+    monkeypatch.setattr("toga.services.alarms._now", lambda: alarm.time)
 
     alarms_probe.tap(alarm.id)
     app.alarms._became_active()
@@ -139,6 +140,20 @@ async def test_fired(app, alarms_probe):
     await alarms_probe.redraw("Alarm has been delivered", wait_for=lambda: calls)
 
     assert calls == [(alarm.id, AlarmDelivery.ON_TIME)]
+
+
+async def test_activity_stopped(app, alarms_probe):
+    """When Android stops the app's activity, the in-app timer stops, so an alarm that
+    comes due in the background waits for the user to tap its notification, or return
+    to the app."""
+    if toga.platform.current_platform != "android":
+        pytest.skip("Activities are specific to Android")
+
+    app.alarms.schedule(timedelta(hours=1))
+    assert app.alarms._timer is not None
+
+    app._impl._listener.onStop()
+    assert app.alarms._timer is None
 
 
 async def test_foreground_notification(app, alarms_probe):
